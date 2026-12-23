@@ -1,0 +1,781 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Extending finite Sidon prefixes beyond the separation bound},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-44-sidon-prefixes}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 44\quad / \quad NUMBER THEORY}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Extending finite Sidon prefixes}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo}{\color{teal}Paper, source and checks on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dif}{\mathbin{\backslash}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Norm}{\operatorname{N}}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\linespread{1.04}\setlength{\parskip}{2pt plus 1pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Extending finite Sidon prefixes\\[4pt]
+beyond the separation bound\par}
+\medskip
+{\large Javi Lopez}\qquad 23 December 2026\\[3pt]
+{\small\href{\repo}{\nolinkurl{github.com/Javilop/erdos-44-sidon-prefixes}}}
+\end{center}
+
+\begin{abstract}
+Fix a finite Sidon set \(A\subseteq[1,N]\). For every sufficiently
+large \(M\), we extend \(A\) using only integers above \(N\) to a
+Sidon set in \([1,M]\) of size at least \(c\sqrt M\), where
+\(c>1/\sqrt2\) depends only on \(|A|\). Averaging the translation
+of a Singer set gives a short proof of a strict gain. We obtain a
+stronger bound by counting, simultaneously for several prescribed
+marks, which summands to delete. For every four-element prefix
+we obtain \(c=0.8117420159\). The extra gain comes from using
+a single deletion for two conflicts and counting the competition
+for that deletion on a curve of genus one.
+\end{abstract}
+
+\section{The extension bound}
+
+A set is Sidon if equality of two pair sums forces equality of the
+unordered pairs, allowing repeated summands. For integers \(M\ge N\ge1\)
+and a Sidon set \(A\subseteq[1,N]\), write
+\[
+ E_{A,N}(M)=\max\{|S|: S\subseteq[1,M]\cap\Z,\ S\text{ Sidon},
+                          \ S\cap[1,N]=A\}.
+\]
+Erd\H{o}s problem 44~\cite{erdos,bloom} asks for an extension of size
+at least \((1-\varepsilon)\sqrt M\) for some \(M>N\), for each
+\(A,N\) and each \(\varepsilon>0\). The classical construction by
+separated blocks gives the coefficient \(1/\sqrt2\)
+\cite{kruckeberg,separation}. We allow the blocks of pair sums
+to overlap and count the cost of the resulting equalities.
+Special prefixes can admit full density, for instance the families
+of shifted prime powers studied by
+\href{https://aixiv.online/abs/2612.01420}{Yi Yu}.
+
+\begin{theorem}\label{main}
+Fix \(N,A\) as above, put \(k=|A|\), and let
+\(C_{A,N}=\liminf_{M\to\infty} E_{A,N}(M)/\sqrt M\).
+For \(k\le3\) one has \(C_{A,N}\ge1\). For \(k\ge4\), put \(r=k-3\).
+Then
+\begin{equation}\label{bound}
+ C_{A,N}\ \ge\ \max_{0<t<1} F_r(t)>\frac1{\sqrt2},
+ \qquad
+ F_r(t)=\frac{(1+t)/2+(1-t^{r+1})/(2(r+1))}{\sqrt{1+t}} .
+\end{equation}
+For \(k=4\) we have the stronger estimate
+\begin{equation}\label{four}
+ C_{A,N}\ \ge\ \frac{25}{24}-\frac5{8\mathrm e}>0.8117420159 .
+\end{equation}
+\end{theorem}
+
+For \(r\ge1\), \(F_r'(0)>0\) and \(F_r'(1)<0\), so the maximum
+is attained in the interior and exceeds \(F_r(1)=1/\sqrt2\).
+For example, as \(r\to\infty\),
+\[
+ \sqrt2\,F_r\left(1-\frac{\log 2}{r}\right)
+   =1+\frac{1-\log 2}{4r}+O(r^{-2}).
+\]
+Since \(F_r(t)\le 1/\sqrt2+1/(2(r+1))\), the gain in
+\eqref{bound} tends to zero with the prefix size. These bounds
+give neither coefficient one for general prefixes nor a uniform
+improvement in the infinite Sidon set problem.
+
+We use Sawin's three-point embedding~\cite{sawin} to place three
+prescribed marks in a Singer set. Davis~\cite{davis} used the
+equidistribution of a pair of summands to bound the number of
+necessary deletions. We use that parametrization for several marks
+at once and then follow the result of a sum through a second sum.
+The strict gain alone has an independent proof below.
+
+\section{Averaging a translation}
+
+We first record which equalities need attention. Suppose \(B\)
+is Sidon and all its elements exceed \(2N\). Call an equality
+\begin{equation}\label{conflict}
+ x+y=z+a,\qquad x,y,z\in B,\quad a\in A
+\end{equation}
+a conflict, counted once for the unordered pair \(\{x,y\}\).
+Once these have been removed, it suffices to delete at most
+\(\binom{k}{2}\) further elements of \(B\). Indeed, each positive
+difference of \(A\) occurs at most once in \(B\), and deleting an
+endpoint of each such occurrence separates the mixed sums from
+one another. Sums of two elements of \(A\) are already smaller
+than every sum involving \(B\).
+
+Let \(q\) run over odd primes and put \(L=q^2+q+1\). A Singer
+set~\cite{singer} has \(q+1\) elements modulo \(L\) and represents
+every nonzero residue exactly once as an ordered difference.
+Consequently any choice of one integer representative per element
+is Sidon. For any fixed \(c>0\), taking the largest prime with
+\(cL\le M\) gives \(q\sim\sqrt{M/c}\) by the prime number theorem.
+This allows all the constructions below to give lower bounds for
+a limit inferior.
+
+\begin{prop}\label{average}
+For every \(0<\delta<1\),
+\[
+ C_{A,N}\ge\frac{1-k\delta^2/4}{\sqrt{2-\delta}} .
+\]
+In particular \(\delta=1/(2k)\) gives a strict gain over
+\(1/\sqrt2\) for every \(k\ge1\).
+\end{prop}
+
+\begin{proof}
+Choose the Singer representatives \(D\) in \([1,L]\).
+The points \(x/L\), for \(x\in D\), are equidistributed as
+\(q\to\infty\). Indeed every nontrivial Fourier sum over \(D\)
+has squared modulus \(q\) by the difference property.
+
+Fix \(0<h<\delta\) and average \(B=b+D\) over integers
+\(b\) with \(1-\delta\le b/L\le1-\delta+h\).
+For \(x,y,z\in D\), a conflict with \(a\) requires
+\(b=z-x-y+a\). Each triple therefore contributes for at most
+one translation. With \(x\le y\), the number for each fixed \(a\)
+over all translations is
+\[
+ \left(\frac{\delta^3-(\delta-h)^3}{12}+o(1)\right)q^3.
+\]
+Indeed the three independent coordinates
+\(x/L,y/L,1-z/L\) have limiting product measure on the unit cube.
+Their sum lies between \(\delta-h+a/L\) and \(\delta+a/L\).
+The difference of the two simplex volumes is halved for the
+unordered summands, with \(O(q^2)\) diagonal triples.
+
+There are \(hL+O(1)\) choices of \(b\). Some choice thus costs at most
+\((k\delta^2/4+o(1))q\) deletions, one per conflict.
+The remaining differences cost \(O(k^2)\) deletions as above.
+Use \(c=2-\delta+h\) to choose \(q\), and then let \(h\) decrease
+to zero. The last assertion follows by squaring the positive bound.
+\end{proof}
+
+\section{Partners on a Singer line}
+
+Write \(K=\F_{q^3}\), \(W=\ker\Tr_{K/\F_q}\), and let
+\(\ell:K^*/\F_q^*\to\Z/L\Z\) be an isomorphism. A Singer set has
+the form
+\[
+ D=u+\ell(\PP W).
+\]
+We use the same letter for a nonzero vector and its projective
+class when the expression is invariant under scaling.
+Every two-dimensional \(\F_q\)-subspace of \(K\) is a scalar
+multiple of \(W\) by nondegeneracy of the trace pairing.
+The stabilizer of \(W\) under multiplication is \(\F_q^*\), since
+its trace annihilator is \(\F_q\). Thus \(W\) and any distinct
+multiplicative translate intersect in a one-dimensional subspace.
+This gives the asserted difference property.
+
+For any fixed three-element Sidon set, Sawin~\cite{sawin} proves that
+for every sufficiently large prime \(q\) one can choose \(u,\ell\)
+so that \(D\) contains all three residues. Translation or reflection
+in the normalization of the triple is absorbed into \(u,\ell\).
+Two marks can always be placed by the difference property followed
+by translation. For \(k\le3\), take representatives in \([1,L]\)
+containing \(A\), deleting all other points at most \(N\).
+This gives \(C_{A,N}\ge1\) with \(c=1\).
+
+Write \(\phi(X)=u+\ell(X)\). For \(a\in A\) whose residue is
+outside \(D\), choose \(\alpha\in K^*\) with
+\(\ell(\alpha)=a-u\). The unique partner \(Y=J_a X\) for which
+\(\phi(X)+\phi(Y)-a\in D\) is given by
+\begin{equation}\label{pair}
+ \Tr_{K/\F_q}(XY/\alpha)=0 .
+\end{equation}
+Indeed, the symmetric form in \eqref{pair} is nondegenerate on \(W\).
+A nonzero radical vector would have \(X/\alpha\in\F_q\), forcing
+\(\alpha\in W\). Taking the kernel in the second variable defines
+a projective linear map on the projective line \(\PP W\).
+Symmetry makes it an involution, and it cannot be the identity
+since a symmetric form vanishing on the diagonal in odd
+characteristic is zero.
+
+Different external marks give different involutions. In fact the
+map to the kernels determines the form up to a scalar, since two
+invertible linear maps inducing the same projective map are
+proportional. Products of elements of \(W\) span \(K\) over
+\(\F_q\). After rescaling a basis to \(1,s\), this follows from
+the independence of \(1,s,s^2\). The trace pairing then recovers
+\(1/\alpha\) up to a scalar in \(\F_q^*\).
+
+\begin{lemma}\label{joint}
+Let \(a_1,\ldots,a_e\) be distinct external marks in \([1,N]\),
+where \(e\) is fixed and \(N=o(q)\). As \(X\) runs over \(\PP W\),
+the tuple of residues
+\[
+ \phi(X),\ \phi(J_{a_1}X),\ldots,\phi(J_{a_e}X),
+\]
+divided by \(L\), becomes equidistributed on the unit torus of
+dimension \(e+1\). The Singer set and the marks may vary with \(q\).
+\end{lemma}
+
+\begin{proof}
+Take a basis \(v,w\) of \(W\) and use \(X=vT+w\), omitting the
+point at infinity. Put \(\theta=-w/v\), of degree three over
+\(\F_q\). For a projectivity \(J\) in the list, including the
+identity, a linear representative of \(JX\) gives a linear
+polynomial in \(T\) over \(K\) with root \(J^{-1}\theta\).
+Here \(J\) acts on the parameter line in the chosen basis.
+
+Let \(R\) denote the projectivity induced by \(X\mapsto X^q\).
+It has order three, with \(R^{-1}\theta=\theta^q\), as seen by
+applying Frobenius to the coefficients of \(vT+w\). A projectivity
+over \(\F_q\) fixing \(\theta\) fixes all three conjugates, hence
+is the identity. It follows that equal roots imply equal maps, and
+two roots are conjugate precisely when the maps differ by left
+multiplication by a power of \(R\).
+
+The identity therefore has its own orbit of roots. No orbit can
+contain three roots from the list. Otherwise \(J,RJ,R^2J\) would
+all be involutions. Then \(JRJ=R^{-1}\), so conjugation by \(R\)
+cycles these three maps. By \eqref{pair} that conjugation sends
+the parameter \(\alpha\) to \(\alpha^q\). In cyclic order the three
+marks \(a,b,d\) would satisfy
+\[
+ d-b\equiv q(b-a)\pmod L .
+\]
+This is impossible for distinct marks since
+\(|d-b|\le N=o(q)\) and \(q\le |q(b-a)|\le qN=o(L)\).
+
+The character estimate we use is
+\begin{equation}\label{weil}
+ \left|\sum_{\tau\in\F_q}\psi(T-\tau)\right|
+ \le(\deg Q-1)\sqrt q
+\end{equation}
+for a nonprincipal Dirichlet character \(\psi\) modulo
+\(Q\in\F_q[T]\) of degree at least two. This is the degree-one
+case of the function field Riemann hypothesis estimate
+in Keating and Rudnick~\cite[(3.33)]{kr}.
+
+Put \(\chi(V)=\exp(2\pi i\ell(V)/L)\). In a fixed nonzero Fourier
+mode of the tuple, each coordinate contributes, up to a constant
+of modulus one, a power of \(\chi\) applied to a linear polynomial
+at \(\tau\in\F_q\). For a root \(\rho\), the character on monic
+linear polynomials is obtained by evaluation at \(\rho\), since
+\((T-\tau)(\rho)=\rho-\tau\). If two roots share an orbit,
+order them as \(\rho,\rho^q\). Their frequencies \(h_1,h_2\)
+combine into \(\chi^{h_1+qh_2}\) at \(\rho\). For a singleton put
+\(h_2=0\). For fixed frequencies the exponent is nonzero modulo
+\(L\) for all large \(q\) unless both frequencies vanish.
+
+Thus the active orbits define a nonprincipal character modulo
+the product of their distinct irreducible cubics, by the Chinese
+remainder theorem. Its modulus has degree at most \(3(e+1)\).
+Equation~\eqref{weil} bounds the sum by \(O_e(\sqrt q)\).
+Weyl's criterion now gives the assertion.
+\end{proof}
+
+\section{Deleting a summand once for all marks}
+
+For \(k\ge4\) choose a Singer set containing three marks of \(A\)
+as above. Take one representative of each residue of \(D\) in
+\[
+ I=[tL,(1+t)L),\qquad 0<t<1 .
+\]
+At the end we discard representatives of residues in \(A\).
+This eliminates all conflicts with \(a\in A\cap D\) by modular
+Sidonicity. There are \(e\le k-3\) external marks. We count their
+conflicts before making the final discards.
+
+Write \(x/L=t+s\) and \(y_a/L=t+s_a\) for the representative
+of \(X\) and that of \(J_a X\). The result \(x+y_a-a\) already
+exceeds the lower endpoint of \(I\) for large \(q\).
+Delete \(x\) if it is the smaller summand of any conflict,
+including ties. This is the union over the external marks of
+\[
+ s\le s_a,\qquad s+s_a<1-t+a/L .
+\]
+The shifted coordinates \(s,s_a\) are jointly equidistributed by
+Lemma~\ref{joint}. All limiting boundaries have measure zero.
+For fixed \(s\in[0,(1-t)/2]\), each partner coordinate must avoid
+an interval of length \(1-t-2s\) for \(x\) to survive. The fraction
+deleted is therefore
+\[
+ \int_0^{(1-t)/2}\!\!\bigl(1-(t+2s)^e\bigr)\,ds+o(1)
+ =\frac{1-t}{2}-\frac{1-t^{e+1}}{2(e+1)}+o(1).
+\]
+This increases with \(e\), so we may use \(r=k-3\) throughout,
+even if the external marks vary. The final discards and the
+differences of \(A\) cost \(O(k^2)\) points. Choosing \(q\)
+with \(c=1+t\) proves \eqref{bound}.
+
+Using only the two marks supplied by the difference property
+gives the same bound with \(r=k-2\) for \(k\ge3\), independently
+of Sawin's theorem. For fixed \(k\) this version holds also along
+any sequence of prefixes with \(N=o(\sqrt M)\), by the uniform
+choice of marks allowed in Lemma~\ref{joint}.
+
+\section{Four prescribed marks}\label{sec:four}
+
+For \(|A|=4\) we prove the bound
+\[
+ C_{A,N}\ \ge\ \frac{25}{24}-\frac{5}{8\mathrm e}
+                 >0.8117420159.
+\]
+We take representatives in \([1,L]\) and embed three marks. Each
+conflict with the fourth mark has a result, the integer \(z\) in
+\eqref{conflict}. Deleting \(z\) also removes the conflict in which
+\(z\) is a summand, if one exists. We count how often both summands
+of the latter conflict are results, since the two savings then compete.
+
+\subsection{A character estimate on curves}
+
+Write \(T=(\operatorname{Res}_{K/\F_q}\mathbb G_m)/\mathbb G_m\).
+This is the open subset of \(\PP K\) where the norm is nonzero,
+with multiplication induced by \(K\). In particular
+\(T(\F_q)=K^*/\F_q^*\) is cyclic of order \(L=q^2+q+1\).
+Over the algebraic closure, the three embeddings of \(K\) give
+coordinates \([z_1:z_2:z_3]\) with all \(z_i\ne0\) on \(T\).
+In the order \(1,q,q^2\) of the embeddings the Frobenius map is
+\([z_1:z_2:z_3]\mapsto[z_3^q:z_1^q:z_2^q]\).
+
+\begin{lemma}\label{four:lang}
+Let \(C\) be a smooth projective geometrically integral curve of genus
+\(g\) over \(\F_q\), and \(U\subset C\) an open subcurve defined
+over \(\F_q\) with \(b_0>0\) geometric points in its complement. Let \(f:U\to T\) be defined over
+\(\F_q\) and let \(\psi\) be a character of \(T(\F_q)\) of order \(d\).
+Suppose the orders of the two rational functions
+\(f_1/f_3,f_2/f_3\) at some geometric point of \(C\) are
+\(m,0\), respectively, with \(d\nmid m\). Then
+\[
+ \left|\sum_{Q\in U(\F_q)}\psi(f(Q))\right|
+ \le (2g-2+b_0)\sqrt q .
+\]
+\end{lemma}
+
+\begin{proof}
+We use the Lang isogeny \(t\mapsto\operatorname{Frob}_q(t)t^{-1}\)
+of \(T\), a finite \'etale cover with group \(T(\F_q)\).
+In split coordinates \([r:s:1]\) its image has ratios
+\[
+ u=\frac{1}{rs^q},\qquad v=\frac{r^q}{s^{q+1}},
+ \qquad s^L=(vu^q)^{-1}.
+\]
+Thus its pullback by \(f\) is geometrically given by this last
+equation with \(u=f_1/f_3,\ v=f_2/f_3\), since \(r\) is recovered
+from \(s,u\). The right hand side has order \(-qm\) at the point
+in the hypothesis. As \(q\) is coprime to \(L\), the inertia group
+has order \(L/\gcd(L,m)\). Indeed the unit factor has an \(L\)-th
+root over the completed geometric local ring, leaving just the
+power of a uniformizer. The inertia group is therefore not contained
+in the kernel of \(\psi\), of order \(L/d\).
+
+For the trace formula, the Lang character sheaf and the
+Grothendieck--Ogg--Shafarevich formula we use
+\href{https://math.uchicago.edu/~ngo/PCMI.pdf\#page=4}{Ng\^o,
+\emph{Perverse sheaves and fundamental lemmas}, \S\S1.1--1.3,
+Lemma~1.2.1 and Theorem~1.3.1}.
+The pullback of the rank-one local system with trace \(\psi\)
+has nontrivial geometric monodromy by the inertia computation.
+It is tame everywhere since the covering has order prime to the
+characteristic. Thus \(H^0_c\) vanishes by affineness, \(H^2_c\)
+vanishes by duality, and \(H^1_c\) has dimension \(2g-2+b_0\).
+Here we use geometric cohomology with
+\(\overline{\mathbb Q}_{\ell'}\) coefficients for a prime
+\(\ell'\nmid q\), identifying the character values with roots of
+unity in that field.
+
+The system is a summand of the direct image of the constant sheaf
+under the pulled-back cover. On the smooth projective completion
+of this cover the eigenvalues on \(H^1\) have absolute value
+\(\sqrt q\) by Weil's theorem for curves
+\href{https://www.numdam.org/item/PMIHES_1974__43__273_0.pdf\#page=5}{(see
+also Deligne, \emph{La conjecture de Weil I}, Theorem~1.6)}.
+For components permuted by Frobenius one can take a power fixing
+them. The exact sequence for the removed points adds only eigenvalues
+of absolute value one to \(H^1_c\), since Frobenius permutes these
+points. The trace formula now gives the estimate.
+\end{proof}
+
+\subsection{Choosing the embedded triple}
+
+Write \(A=\{v+\sigma e:e\in\{0,a,b,d\}\}\) with
+\(\sigma\in\{1,-1\}\), \(0<a<b/2\) and \(0<d<b\).
+We use both endpoints and one interior mark for the triple.
+A midpoint is excluded by Sidonicity, so reflection permits this
+choice. The fourth mark in the original coordinates is
+\(a_*=v+\sigma d\).
+
+Following Sawin~\cite{sawin}, put \(c=\gcd(a,b)\) and consider the
+plane curve \(\Gamma\) in \(\PP K\) given in split coordinates by
+\[
+ \frac{\det\begin{pmatrix}
+  1&1&1\\ z_1^a&z_2^a&z_3^a\\ z_1^b&z_2^b&z_3^b
+ \end{pmatrix}}{\prod_{i<j}(z_j^c-z_i^c)}=0 .
+\]
+The quotient is a symmetric homogeneous polynomial, so the equation
+descends to \(\F_q\). Its degree is \(a+b-3c>0\).
+It is irreducible in characteristic zero by
+\href{https://doi.org/10.1016/j.aim.2009.06.021}{Dvornicich and
+Zannier, Theorem~3.1}, hence geometrically irreducible for all
+sufficiently large primes by closedness of the reducible locus
+among forms of fixed degree. See also
+\href{https://arxiv.org/pdf/0903.3192\#page=5}{Monge,
+\S4, pp.~5--8} for the three-variable quotient in positive
+characteristic.
+
+We will need a generator of \(T(\F_q)\) on \(\Gamma\) outside a
+bounded set of exceptional points. Here are details of the count.
+Let \(\rho\) have order \(b-a\) over the algebraic closure. At
+\[
+ Z_0=[1:\rho:0]
+\]
+the denominator is nonzero since \(c<b-a\), and the numerator
+restricted to \([1:z:0]\) is \(z^b-z^a\), with a simple zero
+at \(\rho\) for \(q>b\). Thus \(Z_0\) is smooth and the third
+coordinate vanishes simply there. By permutation there is such
+a point for the first coordinate as well. On the normalization of
+\(\Gamma\), remove the points over the three coordinate lines and the
+singular locus. Both the genus and the number of removed points
+are bounded in terms of \(A\). Indeed, for degree \(D_\Gamma\)
+the genus is at most \((D_\Gamma-1)(D_\Gamma-2)/2\).
+A nonzero partial derivative cuts out a bounded set containing the
+singular points by B\'ezout's theorem, and the number of branches
+at any point is at most \(D_\Gamma\).
+Lemma~\ref{four:lang} applied to the inclusion into \(T\) on this open
+curve, with \(m=1\), bounds every nontrivial character sum by
+\(O_A(\sqrt q)\). The trivial sum is \(q+O_A(\sqrt q)\) by Hasse--Weil.
+For \(t\in T(\F_q)\) the generator indicator equals
+\[
+ \sum_{h\mid L}\frac{\mu(h)}h\sum_{\psi^h=1}\psi(t)
+\]
+by character orthogonality and inclusion-exclusion. The number of
+generators on the open curve is consequently
+\[
+ q\,\frac{\varphi(L)}L+O_A(\tau(L)\sqrt q)
+     =q^{1-o(1)},
+\]
+where \(\tau\) counts divisors and \(L/\varphi(L)\le\tau(L)=L^{o(1)}\).
+In particular, we can exclude any further \(O_A(1)\) points.
+
+Represent such a generator by \(\zeta\in K^*\), with
+\(z=(\zeta,\zeta^q,\zeta^{q^2})\). Define \(h\in K\) by its
+conjugates
+\[
+ (h_1,h_2,h_3)=(z_2^a-z_3^a,z_3^a-z_1^a,z_1^a-z_2^a),
+ \qquad \alpha=h\zeta^d .
+\]
+We have \(h\ne0\) since the class of \(\zeta\) has order \(L>a\).
+The vector of the \(h_i\) is orthogonal to the first two rows
+of the determinant and hence, by its vanishing, to the third row.
+Thus \(h,h\zeta^a,h\zeta^b\in W\). Choose
+\(\ell(\zeta)=\sigma\) and \(u=v-\ell(h)\), so
+\(u+\ell(h\zeta^e)=v+\sigma e\) modulo \(L\).
+In particular the triple is embedded, and \(\ell(\alpha)=a_*-u\).
+At \(Z_0\) the three forms \(\alpha_i=h_i z_i^d\) have values
+\((\rho^a,-\rho^d,0)\), with nonzero sum since
+\(0<|a-d|<b-a\). Hence we can require
+\(\sum_i\alpha_i\ne0\) by B\'ezout, making \(a_*\) external.
+We can also require \(\alpha_2+\alpha_3\ne0\).
+
+\subsection{A curve for two competing results}
+
+Put \(J=J_{a_*}\) and use a linear representative of \(J\) to define
+\[
+ P(X)=X(JX)/\alpha\quad\text{on }\PP W,\qquad
+ \phi(P(X))=\phi(X)+\phi(JX)-a_*\pmod L .
+\]
+The trace condition \eqref{pair} puts the product in \(W\).
+Over the algebraic closure the trace plane has equation
+\(\sum_i X_i=0\), with multiplication in \(K\) given componentwise.
+Two nonzero vectors in this plane each have at least two nonzero
+coordinates, so their product cannot vanish. Thus \(P\) is a
+degree-two morphism without base points. It is separable, with
+\(P\circ J=P\). Its ramification points are precisely the two fixed
+points of \(J\), since it is the quotient by this involution.
+Write \(\mathcal B\) for their two images.
+
+We claim we can require
+\begin{equation}\label{four:disjoint}
+ \mathcal B\cap J(\mathcal B)=\varnothing .
+\end{equation}
+Use coordinates \(r_i=X_i/\alpha_i\), and put \(x=r_2/r_1\) on the
+line \(\sum_i\alpha_i r_i=0\). The partner is orthogonal for the
+diagonal form with entries \(\alpha_i\). Eliminating the third
+coordinate, two partners \(x,y\) satisfy
+\[
+ \alpha_2(\alpha_2+\alpha_3)xy+
+ \alpha_1\alpha_2(x+y)+\alpha_1(\alpha_1+\alpha_3)=0 .
+\]
+In these coordinates \(P\) multiplies the partners. Thus
+\[
+ J(x)=\frac{s x-2p}{2x-s},\qquad P(x)=xJ(x),\qquad
+ s=\frac{-2\alpha_1}{\alpha_2+\alpha_3},\quad
+ p=\frac{\alpha_1(\alpha_1+\alpha_3)}{\alpha_2(\alpha_2+\alpha_3)} .
+\]
+The fixed points satisfy \(x^2-sx+p=0\), so their squares are
+the roots of \(H(x)=x^2-(s^2-2p)x+p^2\).
+It suffices that the two binary quadratics obtained by homogenizing
+\(H(x)\) and \((2x-s)^2H(J(x))\) have nonzero resultant.
+After clearing denominators this is a polynomial test on \(\Gamma\).
+At \(Z_0\), put \(r=\alpha_1/\alpha_2\ne0,-1\). Then \(s=-2r\)
+and \(p=r^2\), and the two polynomials specialize to
+\[
+ (x-r^2)^2,\qquad 4r^2(1+r)^2(x+r)^2 .
+\]
+They have no common projective zero. Only the polynomial test is
+evaluated at this boundary point. B\'ezout therefore excludes just
+\(O_A(1)\) points, proving the claim.
+
+Fix the generator with these conditions. The curve
+\begin{equation}\label{four:curve}
+ C=\{(X,Y)\in\PP W\times\PP W:P(Y)=JP(X)\}
+\end{equation}
+is smooth and geometrically integral of genus one. Indeed, the two
+degree-two maps to the common target have disjoint branch sets by
+\eqref{four:disjoint}. At every point at least one map is unramified,
+which gives smoothness. Over the algebraic closure the two quadratic
+function field extensions are distinct by their branch sets, so
+their tensor product over the target function field is a field.
+Both projections are finite flat of degree two by base change,
+hence there is no component over a point. The projection to \(X\)
+has four simple ramification points, one above each of the two
+preimages under \(JP\) of each member of \(\mathcal B\).
+Indeed \(JP\) is unramified there, so the base change preserves
+the ramification indices of \(P\). Riemann--Hurwitz gives
+\(2g(C)-2=2(-2)+4=0\).
+
+\subsection{Joint distribution along a path}
+
+Write \(W_i(X)=JP^i(X)\) for \(i\ge1\), with powers denoting
+iteration. The phase of a rational point \(Z\) of \(\PP W\)
+is \(\phi(Z)/L\) modulo one.
+
+\begin{lemma}\label{four:phases}
+For each fixed \(j\ge0\), the phases of
+\[
+ X,\ JX,\ W_1(X),\ldots,W_j(X)
+\]
+are jointly equidistributed as \(X\) runs through \((\PP W)(\F_q)\)
+and \(q\to\infty\). For \(j\ge1\), adjoining the phase of \(Y\)
+gives joint equidistribution as \((X,Y)\) runs through \(C(\F_q)\).
+\end{lemma}
+
+\begin{proof}
+Let \(T_i\) be the point of \(\PP W\) with \(i\)-th coordinate
+zero, and \(U_i=J^{-1}T_i\). These triples are disjoint. Indeed,
+if \(J(T_i)=T_l\) for \(l\ne i\), the product defining \(P(T_i)\)
+would have just one nonzero coordinate, contrary to its zero trace.
+If \(J\) fixed \(T_i\), it would fix all three conjugates, which
+would make \(J\) the identity. The product formula now gives
+\(P(T_i)=P(U_i)=T_i\). Hence all sets
+\[
+ \{T_i\},\qquad (P^l)^{-1}(U_i)\quad(l\ge0,\ 1\le i\le3)
+\]
+are pairwise disjoint. They are the coordinate zero sets of the
+listed maps on the line, with \(l=0\) corresponding to \(JX\).
+
+For a fixed nonzero vector of integer frequencies take the product
+\(f\) of the listed maps raised to their respective frequencies in
+\(T\), including \(Y\) on the curve. Remove the coordinate zeros
+of all maps, at most \(O_j(1)\) geometric points by their degrees.
+The Fourier summand is \(\psi(f)\) up to a constant of modulus one,
+where \(\psi(t)=\exp(2\pi i\ell(t)/L)\) has order \(L\).
+
+On the line choose a first-coordinate zero of any active map.
+The disjointness just proved gives orders \(m,0\) for the two
+ratios of \(f\), where \(m\ne0\) is bounded in absolute value
+for fixed \(j\) and frequencies. On \(C\) when the frequency of
+\(Y\) vanishes, take any point above the same zero. Pullback
+multiplies the orders by a ramification index at most two.
+
+Suppose now that \(Y\) has nonzero frequency. If the frequency of
+\(W_1\) is zero, take a point over \(Y=T_1\). Otherwise take one
+over \(Y=U_1\). Such points exist by surjectivity to the \(Y\)-line.
+In both cases \(W_1=T_1\), so \(P(X)=U_1\), and all the maps from
+the \(X\)-line other than \(W_1\) have all coordinates nonzero.
+In the first case only \(Y\) contributes an order, and in the
+second only \(W_1\) does, since \(U_1\) has no zero coordinate.
+Again the orders are \(m,0\) with \(0<|m|<L\) for large \(q\).
+
+Lemma~\ref{four:lang} now bounds the Fourier sums by \(O_j(\sqrt q)\)
+for each fixed nonzero mode once \(q\) is sufficiently large.
+The numbers of points are \(q+1\) and \(q+O(\sqrt q)\), respectively.
+Weyl's criterion proves the lemma.
+\end{proof}
+
+\subsection{Counting conflicts and pairs of children}
+
+Use the representatives of \(D\) in \([1,L]\), discarding those
+at most \(2N\). This removes the three embedded residues, so by
+modular Sidonicity the only conflicts are
+\(x+y=z+a_*\). A conflict has a unique result \(z\), and distinct
+conflicts have distinct results. Call a conflict the child of
+another if its result is a summand of the other. Each conflict has
+at most one parent by uniqueness of the partner. Each parent has at
+most two children. Results strictly increase towards the parent
+since all summands exceed \(2N\). Define the depth to be the
+number of steps up to a conflict without a parent.
+
+For \(j\ge0\) let \(A_j\) count conflicts of depth at least \(j\).
+For \(j\ge1\) let \(B_j\) count parents having two distinct children
+of depth at least \(j\). Both children have the same depth. We claim
+that for each fixed \(j\) in the respective ranges,
+\begin{equation}\label{four:counts}
+ a_j=\frac1{2(j+2)!},\qquad
+ \frac{A_j}{q}\longrightarrow a_j,\qquad
+ \frac{B_j}{q}\longrightarrow\frac{a_{j+1}}4 .
+\end{equation}
+
+For \(A_j\), start at the ordered pair \(X,JX\), with representatives
+\(x,y\), and append the representatives \(w_i\) of \(W_i(X)\) for
+\(1\le i\le j\). At each step the next summand is the partner of
+the preceding result. The condition for the whole path is
+\[
+ x+y+\sum_{i=1}^j w_i-(j+1)a_*\le L .
+\]
+Indeed all intermediate integer results increase, and lie in the
+required residue classes by the defining relation for \(P\).
+Here we require the listed summands to exceed \(2N\). This excludes
+only \(O_{j,N}(1)\) parameters since the maps have bounded degree.
+The same applies on \(C\). Diagonal pairs at any fixed step also
+cost \(O_j(1)\) parameters by the two fixed points of \(J\).
+By Lemma~\ref{four:phases}, the limiting volume is that of the
+unit simplex in \(j+2\) variables. Dividing by two for the initial
+unordered pair proves the first count.
+
+For \(B_j\), the first parent uses the initial result and \(w_1\).
+Outside the diagonal cases, a second child exists precisely when
+\(w_1\) is also a result.
+Its ordered summands come from \(Y,JY\) with \(P(Y)=W_1(X)\),
+which gives \eqref{four:curve}. If \(y'\) represents \(Y\), the other
+summand must equal \(w_1+a_*-y'\). This has the correct residue.
+Both summands belong to \((2N,L]\) precisely when
+\(2N<y'<w_1+a_*-2N\). In the limit this gives
+\(0<y'/L<w_1/L\). All limiting boundaries here
+and in the path condition have measure zero. The volume with the
+extra coordinate is therefore
+\[
+ \int_{\substack{t_i\ge0\\\sum_{i=1}^{j+2} t_i\le1}}
+ t_3\,dt_1\cdots dt_{j+2}=\frac1{(j+3)!},
+\]
+since the coordinates and the slack have equal means.
+Away from diagonals each such parent occurs eight times, from the
+two choices of the first child and two orders for each child's
+summands. Switching the first child leaves the rest of the path
+unchanged because \(P\circ J=P\). This gives the second count in \eqref{four:counts}.
+
+\subsection{Choosing the shared deletions}
+
+Fix \(D_0\ge1\). For each odd \(j\le D_0\), pair each parent of
+depth \(j-1\) having children with one of its children. The pairs
+are disjoint because each child has just one parent and the two
+roles have opposite depth parity. The number of pairs at this
+step is
+\[
+ (A_j-A_{j+1})-(B_j-B_{j+1}).
+\]
+Delete the shared mark in each pair and one summand of every
+unpaired conflict. This costs at most \(A_0\) deletions minus the
+number of pairs. The remaining differences of \(A\) cost at most
+six further deletions as in Section~2. Taking the largest prime
+with \(L\le M\) and using \eqref{four:counts} at fixed \(D_0\) gives
+\[
+ C_{A,N}\ge\frac34+
+ \sum_{\substack{1\le j\le D_0\\j\ \mathrm{odd}}}
+ [a_j-a_{j+1}-(a_{j+1}-a_{j+2})/4].
+\]
+We may now let \(D_0\to\infty\), since this holds separately for
+every fixed cutoff. The absolutely convergent sum of \(a_j-a_{j+1}\)
+over positive odd \(j\) is
+\(S=1/4-1/(2\mathrm e)\) by the exponential series. The sum of
+\(a_{j+1}-a_{j+2}\) over the same indices is \(a_1-S\). Thus
+\[
+ C_{A,N}\ge\frac34+S-\frac{a_1-S}{4}
+           =\frac{25}{24}-\frac5{8\mathrm e}.
+\]
+This proves \eqref{four} and completes the proof of
+Theorem~\ref{main}. \hfill\(\square\)
+
+
+
+\section*{Proof and verification scope}
+
+The proof is the mathematical argument above. The
+\href{\repo}{GitHub repository} contains the article, its
+\LaTeX{} source and code for finite checks of the construction.
+The Python checks test modular differences, the deletion rules,
+counts of paths and ties, and the Sidon property of finite extensions.
+The Lean~4 file \texttt{Extension.lean} proves finite extension
+lemmas including the cost of repeated differences, simultaneous
+deletion for several marks, and the saving from disjoint links
+of conflicts. Construction of the links, character estimates,
+equidistribution and the limiting constants are proved in the text.
+
+Javi Lopez directed this work and used OpenAI Codex (GPT-6)
+extensively for research, proof development, review, programming
+and writing. The three-mark embedding is due to Sawin~\cite{sawin}.
+The projective partner for one external mark and its
+two-coordinate character estimate are due to Davis~\cite{davis}.
+We extend this calculation to simultaneous partners and to
+partners of successive results, and use it to construct extensions.
+
+\begin{thebibliography}{9}
+
+\bibitem{erdos}
+P.~Erd\H{o}s,
+\href{https://combinatorica.hu/~p_erdos/1984-11.pdf\#page=16}{On some problems
+in graph theory, combinatorial analysis and combinatorial number theory},
+in \emph{Graph Theory and Combinatorics} (Cambridge, 1983),
+Academic Press, 1984, pp.~1--17, especially p.~16.
+
+\bibitem{bloom}
+T.~F. Bloom, \href{https://www.erdosproblems.com/44}{Erd\H{o}s
+Problems, problem 44}. See also the
+\href{https://www.erdosproblems.com/forum/thread/44}{discussion of
+the quantifiers and mixed sums}, accessed 23 December 2026.
+
+\bibitem{kruckeberg}
+F.~Kr\"uckeberg,
+\href{https://doi.org/10.1515/crll.1961.206.53}{\(B_2\)-Folgen und
+verwandte Zahlenfolgen},
+\emph{J. Reine Angew. Math.} \textbf{206} (1961), 53--60.
+
+\bibitem{separation}
+Erd\H{o}s Problems Wiki,
+\href{https://erdosproblems.ai/wiki/research/sidon_extension_interfaces/finite_extremality}{Finite
+Sidon extremality and prefix extension}, Lemma L31,
+accessed 23 December 2026.
+
+\bibitem{singer}
+J.~Singer,
+\href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{A theorem
+in finite projective geometry and some applications to number theory},
+\emph{Trans. Amer. Math. Soc.} \textbf{43} (1938), 377--385.
+
+\bibitem{sawin}
+W.~Sawin, answer to
+\href{https://mathoverflow.net/questions/501983/can-every-sidon-set-of-size-3-be-extended-to-a-finite-perfect-difference-set}{Can
+every Sidon set of size 3 be extended to a finite perfect difference set?},
+MathOverflow, 23 October 2025, edited 25 October 2025.
+
+\bibitem{davis}
+C.~Davis, with OpenAI Codex,
+\href{https://itsdavis.com/solved-conjectures/docs/erdos-kruckeberg-research/}{Erd\H{o}s--Kr\"uckeberg
+conjecture}, research log, sections \emph{Character sums for Singer sets}
+and \emph{Translated blocks and the constant \(1/\sqrt2\)},
+accessed 23 December 2026.
+
+\bibitem{kr}
+J.~P. Keating and Z.~Rudnick,
+\href{https://www.math.tau.ac.il/~rudnick/papers/KeatingRudnickIMRNfinal.pdf\#page=13}{The
+variance of the number of prime polynomials in short intervals and in
+residue classes}, \emph{Int. Math. Res. Not.} \textbf{2014} (2014),
+259--288, equation (3.33), p.~13 of the linked version.
+
+\end{thebibliography}
+\end{document}
